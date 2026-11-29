@@ -40,6 +40,10 @@ The API's types are never written by hand. The backend publishes an OpenAPI docu
 
 API reads are cached on the server (`"use cache"` with short lifetimes), so popular pages don't hit the API on every visit.
 
+### Bag
+
+Add to bag on the product page, `/bag` to change quantities or remove pieces, and the count in the header. Guests get a bag too (the API keeps it behind an httpOnly cookie); signing in moves it into the account. Prices and totals always come from the API, recomputed on every change, and pieces whose stock fell are flagged rather than silently changed.
+
 ### Accounts
 
 `/account/register`, `/account/login` and `/account` (details and sign-out). The API keeps the session in `httpOnly` cookies that JavaScript can't read; the storefront never sees a token.

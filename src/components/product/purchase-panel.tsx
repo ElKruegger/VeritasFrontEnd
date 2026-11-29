@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 
 import type { ProductVariant } from "@/lib/api/types";
+import { bagErrorMessage, useAddToBag } from "@/lib/bag/bag";
 import { formatPrice } from "@/lib/format";
 
 const LOW_STOCK = 3;
@@ -12,9 +14,10 @@ type PurchasePanelProps = {
   variants: ProductVariant[];
 };
 
-// The only interactive part of the product page: choosing a size. Price
-// and stock come from the API; the bag will re-read both on the server
-// when it exists, so nothing chosen here is trusted.
+// The interactive part of the product page: choosing a size and adding it
+// to the bag. Price and stock shown here come from the (cached) product
+// page; the API checks both again when the piece is added, so nothing
+// chosen here is trusted.
 export function PurchasePanel({ basePrice, variants }: PurchasePanelProps) {
   const available = variants.filter((v) => v.isActive);
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -23,6 +26,7 @@ export function PurchasePanel({ basePrice, variants }: PurchasePanelProps) {
       : null,
   );
   const legendId = useId();
+  const addToBag = useAddToBag();
 
   const selected = available.find((v) => v.id === selectedId) ?? null;
   const soldOut = available.every((v) => v.stockQuantity <= 0);
@@ -63,7 +67,10 @@ export function PurchasePanel({ basePrice, variants }: PurchasePanelProps) {
                     value={variant.id}
                     disabled={out}
                     checked={selectedId === variant.id}
-                    onChange={() => setSelectedId(variant.id)}
+                    onChange={() => {
+                      setSelectedId(variant.id);
+                      addToBag.reset();
+                    }}
                     className="sr-only"
                   />
                   {variant.variantLabel}
@@ -84,17 +91,37 @@ export function PurchasePanel({ basePrice, variants }: PurchasePanelProps) {
         </fieldset>
       )}
 
-      {/* Disabled until the bag exists (roadmap step 5). */}
       <button
         type="button"
-        disabled
-        className="mt-6 w-full bg-ink py-4 text-xs tracking-[var(--tracking-label)] text-paper uppercase disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={!selected || soldOut || addToBag.isPending}
+        onClick={() => selected && addToBag.mutate({ variantId: selected.id })}
+        className="mt-6 w-full bg-ink py-4 text-xs tracking-[var(--tracking-label)] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {soldOut ? "Sold out" : selected ? "Add to bag" : "Select a size"}
+        {soldOut
+          ? "Sold out"
+          : addToBag.isPending
+            ? "Adding…"
+            : selected
+              ? "Add to bag"
+              : "Select a size"}
       </button>
-      <p className="mt-3 text-xs text-stone">
-        The bag is not open yet: this demo store does not take orders.
-      </p>
+
+      {/* Announced to screen readers; the header count updates too. */}
+      <div aria-live="polite" className="mt-3 min-h-5 text-xs">
+        {addToBag.isSuccess && (
+          <p>
+            Added to your bag.{" "}
+            <Link href="/bag" className="underline underline-offset-4">
+              View bag
+            </Link>
+          </p>
+        )}
+        {addToBag.isError && (
+          <p role="alert" className="text-oxblood">
+            {bagErrorMessage(addToBag.error)}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

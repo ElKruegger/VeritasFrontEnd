@@ -13,6 +13,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { browserApi } from "@/lib/api/browser";
+import { bagKey } from "@/lib/bag/bag";
 import type { User } from "@/lib/api/types";
 
 export const sessionKey = ["session"] as const;
@@ -66,5 +67,8 @@ export function useSetSession() {
   return (user: User | null) => {
     writeHint(user !== null);
     queryClient.setQueryData(sessionKey, user);
+    // Signing in moves a guest bag into the account (the API merges them);
+    // signing out leaves a guest with an empty bag. Either way, ask again.
+    void queryClient.invalidateQueries({ queryKey: bagKey });
   };
 }

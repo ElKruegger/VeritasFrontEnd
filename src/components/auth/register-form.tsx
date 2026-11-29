@@ -19,7 +19,11 @@ export function RegisterForm({ next }: { next: string }) {
 
   return (
     <>
+      {/* method="post": if the form is sent before the page's JavaScript has
+          loaded, the browser's own submission must not put the password in
+          the URL (history, server logs, Referer). */}
       <form
+        method="post"
         noValidate
         onSubmit={onSubmit}
         onInput={onInput}
