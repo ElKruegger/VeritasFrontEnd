@@ -1,11 +1,13 @@
 import Link from "next/link";
 
 import { AccountLink } from "@/components/layout/account-link";
+import { BagLink } from "@/components/layout/bag-link";
 import { departmentHref, departments } from "@/lib/navigation";
 
-// Server Component, part of the prerendered shell. The only per-person part,
-// the account link, is a small client island that fills in after load. The mobile menu is a
-// native <details> element: it opens and closes without any JavaScript.
+// Server Component, part of the prerendered shell. The per-person parts, the
+// account and bag links, are small client islands that fill in after load.
+// The mobile menu is a native <details> element: it opens and closes without
+// any JavaScript.
 //
 // Layout: wordmark centred on its own row, departments on a row below (from
 // lg up). Side by side, six departments don't fit next to the wordmark on a
@@ -74,12 +76,7 @@ export function SiteHeader() {
             <AccountLink className="underline-offset-[6px] hover:underline" />
           </li>
           <li>
-            <Link
-              href="/bag"
-              className="underline-offset-[6px] hover:underline"
-            >
-              Bag <span className="text-stone">(0)</span>
-            </Link>
+            <BagLink className="underline-offset-[6px] hover:underline" />
           </li>
         </ul>
       </div>

@@ -16,3 +16,5 @@ export type ProductPage = Schemas["PagedResultOfProductListItemDto"];
 export type ProductFilters = Schemas["ProductFiltersDto"];
 export type ProductSort = Schemas["ProductSort"];
 export type User = Schemas["UserDto"];
+export type Bag = Schemas["CartDto"];
+export type BagItem = Schemas["CartItemDto"];
