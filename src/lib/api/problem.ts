@@ -30,6 +30,8 @@ export function problemMessage(status: number, body: unknown): string {
     return "Too many attempts in a short time. Wait a minute, then try again.";
   }
   const problem = asProblem(body);
-  if (status < 500 && problem.detail) return problem.detail;
+  // A 503's detail is written for the customer too ("Payment is unavailable
+  // right now..."); other 5xx details never are.
+  if ((status < 500 || status === 503) && problem.detail) return problem.detail;
   return "Something went wrong on our side. Please try again in a moment.";
 }

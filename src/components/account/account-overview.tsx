@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 
 import { browserApi } from "@/lib/api/browser";
 import { useSession, useSetSession } from "@/lib/auth/session";
+import { useAddresses } from "@/lib/checkout/checkout";
+import { countryName } from "@/lib/checkout/countries";
 
 // The account page reads the session in the browser (see session.ts), so
 // sending a guest to the sign-in page happens here, once the API has
@@ -86,23 +88,21 @@ export function AccountOverview() {
             Orders
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-stone">
-            Your orders will appear here once the bag opens.
+            Follow what you ordered and where it ships.
           </p>
           <Link
-            href="/shop/new"
+            href="/account/orders"
             className="mt-4 inline-block text-[13px] underline underline-offset-[6px]"
           >
-            Browse new arrivals
+            View your orders
           </Link>
         </section>
 
         <section className="bg-paper p-6 md:p-8">
           <h2 className="text-[11px] tracking-[var(--tracking-label)] text-stone uppercase">
-            Addresses
+            Default address
           </h2>
-          <p className="mt-5 text-[15px] leading-relaxed text-stone">
-            Saved delivery addresses are coming soon.
-          </p>
+          <DefaultAddress />
         </section>
       </div>
 
@@ -122,5 +122,37 @@ export function AccountOverview() {
         )}
       </div>
     </>
+  );
+}
+
+function DefaultAddress() {
+  const { data: addresses, isError } = useAddresses();
+  const address = addresses?.find((a) => a.isDefault);
+
+  if (isError) {
+    return (
+      <p className="mt-5 text-[15px] text-stone">
+        We couldn&apos;t load your addresses.
+      </p>
+    );
+  }
+  if (!addresses) return <div aria-hidden className="mt-5 h-16 bg-mist" />;
+  if (!address) {
+    return (
+      <p className="mt-5 text-[15px] leading-relaxed text-stone">
+        Addresses you add at checkout are saved here.
+      </p>
+    );
+  }
+  return (
+    <address className="mt-5 text-[15px] leading-relaxed text-stone not-italic">
+      <span className="text-ink">{address.recipientName}</span>
+      <br />
+      {address.line1}
+      <br />
+      {address.city}, {address.state} {address.postalCode}
+      <br />
+      {countryName(address.country)}
+    </address>
   );
 }

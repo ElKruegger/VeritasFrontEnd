@@ -98,30 +98,46 @@ export function BagView() {
               </dt>
               <dd aria-live="polite">{formatPrice(bag.subtotal)}</dd>
             </div>
-            <div className="flex justify-between text-stone">
+            <div className="flex justify-between">
               <dt>Shipping</dt>
-              <dd>Calculated at checkout</dd>
+              <dd>
+                {bag.shippingCost === 0
+                  ? "Complimentary"
+                  : formatPrice(bag.shippingCost)}
+              </dd>
+            </div>
+            <div className="flex justify-between border-t border-line pt-3 font-medium">
+              <dt>Total</dt>
+              <dd aria-live="polite">{formatPrice(bag.total)}</dd>
             </div>
           </dl>
 
-          {bag.hasUnavailableItems && (
-            <p role="status" className="mt-6 text-sm text-oxblood">
-              Some pieces can&apos;t be bought as they are. Adjust them to
-              continue.
+          {bag.hasUnavailableItems ? (
+            <>
+              <p role="status" className="mt-6 text-sm text-oxblood">
+                Some pieces can&apos;t be bought as they are. Adjust them to
+                continue.
+              </p>
+              <span
+                aria-disabled
+                className="mt-8 block w-full bg-ink py-4 text-center text-xs tracking-[var(--tracking-label)] text-paper uppercase opacity-60"
+              >
+                Checkout
+              </span>
+            </>
+          ) : (
+            <Link
+              href="/checkout"
+              className="mt-8 block w-full bg-ink py-4 text-center text-xs tracking-[var(--tracking-label)] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Checkout
+            </Link>
+          )}
+          {bag.shippingCost > 0 && (
+            <p className="mt-3 text-xs text-stone">
+              Complimentary shipping on orders over $500.
             </p>
           )}
-
-          {/* Checkout is the next part of the store to be built. */}
-          <button
-            type="button"
-            disabled
-            className="mt-8 w-full bg-ink py-4 text-xs tracking-[var(--tracking-label)] text-paper uppercase disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            Checkout
-          </button>
-          <p className="mt-3 text-xs text-stone">
-            Checkout opens soon: this demo store does not take orders yet.
-          </p>
         </div>
       </aside>
     </div>
