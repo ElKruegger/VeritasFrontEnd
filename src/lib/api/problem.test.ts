@@ -36,6 +36,12 @@ describe("problemMessage", () => {
     );
   });
 
+  it("shows a 503's explanation, written for the customer", () => {
+    expect(
+      problemMessage(503, { detail: "Payment is unavailable right now." }),
+    ).toBe("Payment is unavailable right now.");
+  });
+
   it("explains rate limiting, which has no body", () => {
     expect(problemMessage(429, undefined)).toMatch(/Wait a minute/);
   });

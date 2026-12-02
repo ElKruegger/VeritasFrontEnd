@@ -44,9 +44,15 @@ API reads are cached on the server (`"use cache"` with short lifetimes), so popu
 
 Add to bag on the product page, `/bag` to change quantities or remove pieces, and the count in the header. Guests get a bag too (the API keeps it behind an httpOnly cookie); signing in moves it into the account. Prices and totals always come from the API, recomputed on every change, and pieces whose stock fell are flagged rather than silently changed.
 
+### Checkout and orders
+
+`/checkout` asks for a delivery address (saved ones, or a new one kept in the address book), shows the order as the API priced it (shipping is free from $500), and hands the customer to **Stripe Checkout**: the card is typed on Stripe's page and never reaches Véritas. Stripe sends the customer back to `/checkout/success`, which reads the order from the API and waits for it to turn `paid` (Stripe confirms the payment to the API through a webhook, a moment after the redirect) instead of trusting the URL. `/account/orders` lists placed orders.
+
+The demo runs in Stripe's test mode: pay with `4242 4242 4242 4242`, any future date and any CVC.
+
 ### Accounts
 
-`/account/register`, `/account/login` and `/account` (details and sign-out). The API keeps the session in `httpOnly` cookies that JavaScript can't read; the storefront never sees a token.
+`/account/register`, `/account/login` and `/account` (details, default address, sign-out). Checkout and order pages send a guest to sign in and back. The API keeps the session in `httpOnly` cookies that JavaScript can't read; the storefront never sees a token.
 
 - **Silent renewal.** The access token lives 15 minutes. When a call comes back `401`, the browser client asks for a new pair of tokens once and repeats the call. Refreshes are serialized, within a tab and across tabs (Web Locks), because the API treats a reused refresh token as theft and revokes every session.
 - **Validation twice.** Zod schemas mirror the API's rules, so most mistakes are caught before a request is sent. The API still validates everything, and its errors land on the same fields.

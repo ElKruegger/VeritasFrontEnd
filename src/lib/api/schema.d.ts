@@ -4,6 +4,189 @@
  */
 
 export interface paths {
+    "/api/v1/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AddressDto"][];
+                        "application/json": components["schemas"]["AddressDto"][];
+                        "text/json": components["schemas"]["AddressDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveAddressDto"];
+                    "text/json": components["schemas"]["SaveAddressDto"];
+                    "application/*+json": components["schemas"]["SaveAddressDto"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AddressDto"];
+                        "application/json": components["schemas"]["AddressDto"];
+                        "text/json": components["schemas"]["AddressDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ValidationProblemDetails"];
+                        "application/json": components["schemas"]["ValidationProblemDetails"];
+                        "text/json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/addresses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveAddressDto"];
+                    "text/json": components["schemas"]["SaveAddressDto"];
+                    "application/*+json": components["schemas"]["SaveAddressDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AddressDto"];
+                        "application/json": components["schemas"]["AddressDto"];
+                        "text/json": components["schemas"]["AddressDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ValidationProblemDetails"];
+                        "application/json": components["schemas"]["ValidationProblemDetails"];
+                        "text/json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -1054,6 +1237,194 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["StartCheckoutDto"];
+                    "text/json": components["schemas"]["StartCheckoutDto"];
+                    "application/*+json": components["schemas"]["StartCheckoutDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CheckoutStartedDto"];
+                        "application/json": components["schemas"]["CheckoutStartedDto"];
+                        "text/json": components["schemas"]["CheckoutStartedDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ValidationProblemDetails"];
+                        "application/json": components["schemas"]["ValidationProblemDetails"];
+                        "text/json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Service Unavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    PageNumber?: number;
+                    PageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PagedResultOfOrderSummaryDto"];
+                        "application/json": components["schemas"]["PagedResultOfOrderSummaryDto"];
+                        "text/json": components["schemas"]["PagedResultOfOrderSummaryDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ValidationProblemDetails"];
+                        "application/json": components["schemas"]["ValidationProblemDetails"];
+                        "text/json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["OrderDto"];
+                        "application/json": components["schemas"]["OrderDto"];
+                        "text/json": components["schemas"]["OrderDto"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/Products": {
         parameters: {
             query?: never;
@@ -1935,6 +2306,19 @@ export interface components {
             /** Format: int32 */
             quantity: number;
         };
+        AddressDto: {
+            /** Format: uuid */
+            id: string;
+            recipientName: string;
+            line1: string;
+            line2?: null | string;
+            city: string;
+            state: string;
+            postalCode: string;
+            country: string;
+            phone?: null | string;
+            isDefault: boolean;
+        };
         BrandDto: {
             /** Format: uuid */
             id: string;
@@ -1949,6 +2333,10 @@ export interface components {
             itemCount: number;
             /** Format: double */
             subtotal: number;
+            /** Format: double */
+            shippingCost: number;
+            /** Format: double */
+            total: number;
             hasUnavailableItems: boolean;
         };
         CartItemDto: {
@@ -1981,6 +2369,12 @@ export interface components {
             slug: string;
             description?: null | string;
             isActive: boolean;
+        };
+        CheckoutStartedDto: {
+            /** Format: uuid */
+            orderId: string;
+            orderNumber: string;
+            paymentUrl: string;
         };
         CreateBrandDto: {
             name: string;
@@ -2022,6 +2416,69 @@ export interface components {
         LoginDto: {
             email: string;
             password: string;
+        };
+        OrderDto: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            status: components["schemas"]["OrderStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            paidAt?: null | string;
+            /** Format: date-time */
+            cancelledAt?: null | string;
+            /** Format: double */
+            subtotal: number;
+            /** Format: double */
+            shippingCost: number;
+            /** Format: double */
+            total: number;
+            shippingAddress: components["schemas"]["ShippingAddressDto"];
+            items: components["schemas"]["OrderItemDto"][];
+        };
+        OrderItemDto: {
+            /** Format: uuid */
+            id: string;
+            productSlug: string;
+            productName: string;
+            brandName: string;
+            size: string;
+            imageUrl?: null | string;
+            imageAltText?: null | string;
+            /** Format: double */
+            unitPrice: number;
+            /** Format: int32 */
+            quantity: number;
+            /** Format: double */
+            lineTotal: number;
+        };
+        /** @enum {unknown} */
+        OrderStatus: "pendingPayment" | "paid" | "cancelled";
+        OrderSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            status: components["schemas"]["OrderStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: double */
+            total: number;
+            /** Format: int32 */
+            itemCount: number;
+            imageUrl?: null | string;
+            imageAltText?: null | string;
+        };
+        PagedResultOfOrderSummaryDto: {
+            items: components["schemas"]["OrderSummaryDto"][];
+            /** Format: int32 */
+            pageNumber: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages: number;
         };
         PagedResultOfProductListItemDto: {
             items: components["schemas"]["ProductListItemDto"][];
@@ -2105,6 +2562,31 @@ export interface components {
             password: string;
             firstName: string;
             lastName: string;
+        };
+        SaveAddressDto: {
+            recipientName: string;
+            line1: string;
+            line2?: null | string;
+            city: string;
+            state: string;
+            postalCode: string;
+            country: string;
+            phone?: null | string;
+            isDefault: boolean;
+        };
+        ShippingAddressDto: {
+            recipientName: string;
+            line1: string;
+            line2?: null | string;
+            city: string;
+            state: string;
+            postalCode: string;
+            country: string;
+            phone?: null | string;
+        };
+        StartCheckoutDto: {
+            /** Format: uuid */
+            addressId: string;
         };
         UpdateBrandDto: {
             name: string;

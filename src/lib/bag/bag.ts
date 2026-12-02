@@ -16,6 +16,8 @@ export const emptyBag: Bag = {
   items: [],
   itemCount: 0,
   subtotal: 0,
+  shippingCost: 0,
+  total: 0,
   hasUnavailableItems: false,
 };
 
