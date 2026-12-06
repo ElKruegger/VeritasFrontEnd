@@ -58,6 +58,12 @@ The demo runs in Stripe's test mode: pay with `4242 4242 4242 4242`, any future 
 - **Validation twice.** Zod schemas mirror the API's rules, so most mistakes are caught before a request is sent. The API still validates everything, and its errors land on the same fields.
 - **Safe return path.** `?next=` only accepts paths on this site, so the sign-in page can't be used as an open redirect.
 
+### Content Security Policy
+
+Every page is served with a CSP (`src/lib/content-security-policy.ts`): scripts, styles and fonts only from this site, images only from this site and the photo hosts, requests only to this site (the API sits behind `/api/*`), no plugins, no framing, forms only post here. React already escapes everything it renders; the CSP is the second layer, so even an injected script couldn't load code from elsewhere or send data out.
+
+Inline scripts are allowed: Next.js writes each page's data into inline scripts, and the strict alternative (a per-request nonce) needs every page rendered per request, which rules out the Cache Components prerendering the catalog relies on. A production build was checked with a strict report-only policy first: inline scripts were the only violations.
+
 ## Getting started
 
 Prerequisites: Node.js 24 (see `.nvmrc`) and the backend running locally (`dotnet run --project LuxuryStore-Backend --launch-profile http`, or its `docker compose` setup).
