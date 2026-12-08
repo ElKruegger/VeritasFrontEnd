@@ -1,12 +1,17 @@
-# Weekly pull requests that keep npm packages and GitHub Actions up to
-# date; each one goes through CI before it can be merged.
+# Monthly pull requests that keep npm packages and GitHub Actions up to
+# date, grouped so a month brings a handful of PRs, not one per package;
+# each one goes through CI before it can be merged.
+#
+# Security fixes don't wait for this schedule: "Dependabot security updates"
+# (repository Settings > Code security) opens them as soon as an advisory is
+# published, and CI's npm audit fails on known vulnerabilities meanwhile.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     target-branch: developer
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
 
     ignore:
@@ -32,12 +37,19 @@ updates:
             "@types/react",
             "@types/react-dom",
           ]
-      test-tooling:
-        patterns:
-          ["vitest", "@vitest/*", "@vitejs/*", "jsdom", "@testing-library/*"]
+      # Everything else (test tooling, types, Tailwind, TanStack...): minor
+      # and patch updates together in one PR. A major version still comes
+      # on its own, since it may need code changes.
+      everything-else:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: github-actions
     directory: /
     target-branch: developer
     schedule:
-      interval: weekly
+      interval: monthly
+    # All action bumps in one PR instead of one PR per action.
+    groups:
+      actions:
+        patterns: ["*"]

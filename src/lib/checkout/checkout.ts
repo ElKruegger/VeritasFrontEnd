@@ -35,7 +35,8 @@ export class RequestError extends Error {
 
 type ApiResult<T> = { data?: T; error?: unknown; response: Response };
 
-async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
+/** The data of a successful call, or a RequestError carrying the API's message. */
+export async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
   const { data, error, response } = await request;
   if (data !== undefined) return data;
   throw new RequestError(
