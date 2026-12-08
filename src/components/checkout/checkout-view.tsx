@@ -4,9 +4,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { ConfirmEmailNotice } from "@/components/account/confirm-email-notice";
 import { ProductImage } from "@/components/product/product-image";
 import type { Address, Bag } from "@/lib/api/types";
 import { useRequireSession } from "@/lib/auth/require-session";
+import { sessionKey } from "@/lib/auth/session";
 import { bagKey, useBag } from "@/lib/bag/bag";
 import {
   RequestError,
@@ -90,6 +92,10 @@ export function CheckoutView() {
         // Stock changed (409): show the bag as it is now.
         if (error instanceof RequestError && error.status === 409)
           void queryClient.invalidateQueries({ queryKey: bagKey });
+        // Email not confirmed (403): the session was out of date; reading
+        // it again shows the confirmation notice instead of the button.
+        if (error instanceof RequestError && error.status === 403)
+          void queryClient.invalidateQueries({ queryKey: sessionKey });
       },
     });
   }
@@ -197,24 +203,30 @@ export function CheckoutView() {
             </p>
           )}
 
-          {start.isError && (
+          {start.isError && user.emailConfirmed && (
             <p role="alert" className="mt-6 text-sm text-oxblood">
               {requestErrorMessage(start.error)}
             </p>
           )}
 
-          <button
-            type="button"
-            onClick={pay}
-            disabled={
-              !selected || showForm || blocked || start.isPending || leaving
-            }
-            className="mt-8 w-full bg-ink py-4 text-xs tracking-[var(--tracking-label)] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {start.isPending || leaving
-              ? "Opening secure payment…"
-              : "Pay securely"}
-          </button>
+          {user.emailConfirmed ? (
+            <button
+              type="button"
+              onClick={pay}
+              disabled={
+                !selected || showForm || blocked || start.isPending || leaving
+              }
+              className="mt-8 w-full bg-ink py-4 text-xs tracking-[var(--tracking-label)] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {start.isPending || leaving
+                ? "Opening secure payment…"
+                : "Pay securely"}
+            </button>
+          ) : (
+            <div className="mt-8">
+              <ConfirmEmailNotice email={user.email} reason="checkout" />
+            </div>
+          )}
           <p className="mt-3 text-xs leading-relaxed text-stone">
             You&apos;ll pay on Stripe&apos;s secure page; your card never
             reaches Véritas. This is a demo store in test mode: use the card
