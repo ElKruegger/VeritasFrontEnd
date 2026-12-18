@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+import { contentSecurityPolicy } from "./src/lib/content-security-policy";
+
+const csp = contentSecurityPolicy({
+  isDev: process.env.NODE_ENV === "development",
+});
+
 // Where the Véritas API (ASP.NET Core) lives. Locally: the backend's "http"
 // launch profile. On Vercel: the Render URL, set as an environment variable
 // of the Vercel project.
@@ -40,13 +46,14 @@ const nextConfig: NextConfig = {
   },
 
   // Same protections the API sends on its own responses (see the backend's
-  // SecurityHeaders). A Content-Security-Policy needs nonces with Next.js
-  // and is added once the pages exist.
+  // SecurityHeaders), plus the Content Security Policy (see
+  // src/lib/content-security-policy.ts).
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [
+          { key: "Content-Security-Policy", value: csp },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

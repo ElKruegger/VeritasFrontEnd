@@ -9,6 +9,8 @@ import { useSession, useSetSession } from "@/lib/auth/session";
 import { useAddresses } from "@/lib/checkout/checkout";
 import { countryName } from "@/lib/checkout/countries";
 
+import { ConfirmEmailNotice } from "./confirm-email-notice";
+
 // The account page reads the session in the browser (see session.ts), so
 // sending a guest to the sign-in page happens here, once the API has
 // answered. Nothing private is in the page itself: the details come from
@@ -71,6 +73,12 @@ export function AccountOverview() {
       <h1 className="mt-4 font-display text-[40px] leading-none md:text-[56px]">
         Good to see you, {user.firstName}.
       </h1>
+
+      {!user.emailConfirmed && (
+        <div className="mt-10 max-w-2xl">
+          <ConfirmEmailNotice email={user.email} reason="account" />
+        </div>
+      )}
 
       <div className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
         <section className="bg-paper p-6 md:p-8">

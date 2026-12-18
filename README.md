@@ -57,6 +57,13 @@ The demo runs in Stripe's test mode: pay with `4242 4242 4242 4242`, any future 
 - **Silent renewal.** The access token lives 15 minutes. When a call comes back `401`, the browser client asks for a new pair of tokens once and repeats the call. Refreshes are serialized, within a tab and across tabs (Web Locks), because the API treats a reused refresh token as theft and revokes every session.
 - **Validation twice.** Zod schemas mirror the API's rules, so most mistakes are caught before a request is sent. The API still validates everything, and its errors land on the same fields.
 - **Safe return path.** `?next=` only accepts paths on this site, so the sign-in page can't be used as an open redirect.
+- **Email confirmation.** Registration signs the customer in at once and the API emails a confirmation link. Browsing and the bag work right away; until the link is opened, `/account` and `/checkout` show a "confirm your email" notice (with "send a new link") in place of the pay button. `/account/confirm-email` opens the link in any browser, then removes the token from the address bar so it doesn't stay in the history. Confirming in another tab is noticed when the customer comes back to this one. The order receipt is emailed by the API once the payment is confirmed.
+
+### Content Security Policy
+
+Every page is served with a CSP (`src/lib/content-security-policy.ts`): scripts, styles and fonts only from this site, images only from this site and the photo hosts, requests only to this site (the API sits behind `/api/*`), no plugins, no framing, forms only post here. React already escapes everything it renders; the CSP is the second layer, so even an injected script couldn't load code from elsewhere or send data out.
+
+Inline scripts are allowed: Next.js writes each page's data into inline scripts, and the strict alternative (a per-request nonce) needs every page rendered per request, which rules out the Cache Components prerendering the catalog relies on. A production build was checked with a strict report-only policy first: inline scripts were the only violations.
 
 ## Getting started
 
